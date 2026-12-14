@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../js';
+
+@source not '../../src';
+@source not '../../storage';
+@source not '../../target';
+
+@theme {
+    --font-sans:
+        'Inter', 'Public Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-materio-primary: #8c57ff;
+    --color-materio-primary-hover: #7e4ee6;
+    --color-materio-success: #56ca00;
+    --color-materio-info: #16b1ff;
+    --color-materio-warning: #ffb400;
+    --color-materio-error: #ff4c51;
+
+    --color-materio-bg: #f4f5fa;
+    --color-materio-card: #ffffff;
+    --color-materio-bg-dark: #28243d;
+    --color-materio-card-dark: #312d4b;
+}
+
+@layer base {
+    body {
+        background-color: #f4f5fa;
+        color: rgba(46, 38, 61, 0.9);
+        font-family: var(--font-sans);
+    }
+
+    html.dark body {
+        background-color: #28243d;
+        color: rgba(231, 227, 252, 0.9);
+    }
+}
+
+.materio-card {
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 18px -4px rgba(46, 38, 61, 0.1);
+}
+
+html.dark .materio-card {
+    background-color: #312d4b;
+    box-shadow: 0 4px 18px -4px rgba(19, 17, 32, 0.42);
+}
+
+.materio-nav-active {
+    background: linear-gradient(270deg, #8c57ff 0%, #b48fff 100%);
+    box-shadow: 0 2px 6px rgba(140, 87, 255, 0.38);
+    color: #ffffff;
+}
